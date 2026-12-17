@@ -1,0 +1,77 @@
+
+{% extends 'dummy_base.html' %}
+
+{% block title %}Companies - HireHub{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h2 class="text-center fw-bold mb-2" style="color:#082052;">
+        Top Companies
+    </h2>
+
+    <p class="text-center text-muted mb-5">
+        Explore companies and find your dream job.
+    </p>
+
+    <div class="row">
+
+        {% for item in companies %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm h-100 p-3 text-center">
+
+                {% if item.company_logo %}
+                    <img src="{{ item.company_logo.url }}"
+                         class="mx-auto mb-3"
+                         style="width:100px; height:90px; object-fit:contain;"
+                         alt="{{ item.company_name }}">
+                {% else %}
+                    <i class="bi bi-building fs-1 mb-3"></i>
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h5 class="fw-bold" style="color:#082052;">
+                        {{ item.company_name }}
+                    </h5>
+
+                    <p class="text-muted">
+                        <i class="bi bi-geo-alt"></i>
+                        {{ item.location }}
+                    </p>
+
+                    <p>
+                        <strong>Industry:</strong>
+                        {{ item.industry }}
+                    </p>
+
+                    <p>{{ item.description|truncatewords:15 }}</p>
+
+                    {% if item.website %}
+                        <a href="{{ item.website }}"
+                           target="_blank"
+                           class="btn btn-primary">
+                            Visit Website
+                        </a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+            <h5>No Companies Available</h5>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

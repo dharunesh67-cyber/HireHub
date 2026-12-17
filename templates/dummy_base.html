@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}HireHub - Job Portal{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --navy: #082052;
+            --cream: #F8F0E5;
+            --gold: #E5B567;
+            --light-blue: #EAF0FA;
+            --white: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--cream);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            color: #26344A;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--navy);
+            padding: 16px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .navbar-brand {
+            color: var(--white) !important;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .navbar-brand span {
+            color: var(--gold);
+        }
+
+        .nav-link {
+            color: #F8F0E5 !important;
+            font-weight: 500;
+            margin-left: 12px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--gold) !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggler {
+            border-color: var(--cream);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            background: var(--white);
+            border: none;
+            border-radius: 10px;
+            padding: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .dropdown-item {
+            color: var(--navy);
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: var(--light-blue);
+            color: var(--navy);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--navy);
+            border: 1px solid var(--navy);
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #153B78;
+            border-color: #153B78;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: 75vh;
+            padding-bottom: 30px;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.3s ease;
+            background: var(--white);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(8,32,82,0.12) !important;
+        }
+
+        /* Forms */
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 11px 14px;
+            border: 1px solid #D5DCE8;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(8,32,82,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--cream);
+            padding: 45px 15px 20px;
+            text-align: center;
+        }
+
+        footer h4 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        footer h4 span {
+            color: var(--gold);
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            color: #D8E0EF;
+        }
+
+        footer a {
+            color: var(--cream);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            margin-top: 25px;
+            padding-top: 18px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 991px) {
+            .nav-link {
+                margin-left: 0;
+                padding: 10px 0;
+            }
+
+            .navbar-nav {
+                padding-top: 15px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="{% url 'home' %}">
+                Hire<span>Hub.</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menu"
+                    aria-controls="menu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'about' %}">About</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle" href="#"
+                           role="button" data-bs-toggle="dropdown">
+                            Jobs
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'jobs' %}">
+                                    <i class="bi bi-briefcase me-2"></i>All Jobs
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="{% url 'categories' %}">
+                                    <i class="bi bi-grid me-2"></i>Job Categories
+                                </a>
+                            </li>
+                        </ul>
+
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'company' %}">Companies</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                    </li>
+
+                    {% if user.is_authenticated %}
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'candidate_dashboard' %}">
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <span class="nav-link">
+                                <i class="bi bi-person-circle"></i>
+                                {{ user.username }}
+                            </span>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'candidate_logout' %}">
+                                Logout
+                            </a>
+                        </li>
+
+                    {% else %}
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'candidate_login' %}">
+                                Login
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-light ms-lg-3 mt-2 mt-lg-0"
+                               href="{% url 'candidate_register' %}">
+                                Register
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Page Content -->
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="container">
+
+            <h4>Hire<span>Hub.</span></h4>
+
+            <p class="mt-3">Find Your Dream Job With Us</p>
+
+            <p>
+                <i class="bi bi-envelope"></i>
+                support@hirehub.com
+            </p>
+
+            <div class="mt-3">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'jobs' %}">Jobs</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 HireHub. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {% if messages %}
+        {% for message in messages %}
+            <script>
+                Swal.fire({
+                    title: 'Notification',
+                    text: '{{ message|escapejs }}',
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#082052'
+                });
+            </script>
+        {% endfor %}
+    {% endif %}
+
+</body>
+</html>

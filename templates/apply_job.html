@@ -1,0 +1,57 @@
+
+{% extends 'dummy_base.html' %}
+
+{% block title %}
+Apply Job
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+
+        <h2 class="text-center mb-4">Apply for Job</h2>
+
+        <h5>{{ job.job_title }}</h5>
+        <p>{{ job.company_name }}</p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="candidate_name"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" name="phone"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Resume</label>
+                <input type="file" name="resume"
+                       class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Submit Application
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

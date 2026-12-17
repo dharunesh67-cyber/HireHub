@@ -1,0 +1,68 @@
+{% extends 'dummy_base.html' %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h2 class="text-center mb-4">My Applications</h2>
+
+    {% if applications %}
+
+        <div class="row">
+
+            {% for application in applications %}
+
+                <div class="col-md-6 mb-4">
+
+                    <div class="card shadow p-3">
+
+                        <h5>{{ application.job.job_title }}</h5>
+
+                        <p><strong>Company:</strong>
+                            {{ application.job.company_name }}
+                        </p>
+
+                        <p><strong>Candidate:</strong>
+                            {{ application.candidate_name }}
+                        </p>
+
+                        <p><strong>Applied Date:</strong>
+                            {{ application.applied_date|date:"d M Y" }}
+                        </p>
+
+                        {% if application.resume %}
+                            <a href="{{ application.resume.url }}"
+                               class="btn btn-primary"
+                               target="_blank">
+                                View Resume
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="text-center mt-5">
+
+            <h4>No Applications Found!</h4>
+
+            <p>You haven't applied for any jobs yet.</p>
+            
+            <a href="{%url 'jobs'%}" class="btn btn-primary">
+                Browse Jobs
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+

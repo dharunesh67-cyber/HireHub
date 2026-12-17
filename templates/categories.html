@@ -1,0 +1,43 @@
+{% extends 'dummy_base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Job Categories</h2>
+
+    <div class="row">
+
+        {% for category in categories %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ category.category_name }}
+                    </h5>
+
+                    <p class="card-text">
+                        {{ category.category_description }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-center">No categories available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
